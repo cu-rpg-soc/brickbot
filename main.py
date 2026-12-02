@@ -1,3 +1,4 @@
+#!../brickbotenv/bin python3
 import discord
 import os
 import random
@@ -18,8 +19,10 @@ commands_channels = json.loads(os.getenv("commands_channels"))
 promoted_channels = json.loads(os.getenv("promoted_channels"))
 
 
-#Discord client connection
-client = discord.Client(activity=discord.Game(name="Brick"))
+#Discord client connection - Use all intents to keep older functionality, but need to find who owns the bot
+intents = discord.Intents.default()
+intents.message_content = True
+client = discord.Client(activity=discord.Game(name="Brick"), intents=intents)
 
 #Brick counting
 client.brickcount = 0
@@ -135,9 +138,9 @@ async def on_message(message):
         
         #No known command
         else:
-            await message.channel.send("Command failed")
+            pass #ignore
+            #await message.channel.send("Command failed")
         
-        return
     
     #Flag reactions
     if "asexual" in message.content.lower() or " ace " in message.content.lower():
